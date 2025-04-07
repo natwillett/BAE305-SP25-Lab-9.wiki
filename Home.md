@@ -18,6 +18,7 @@ From our SparkFun Inventor’s kit:
 ## Assembly Procedures
 
 **Part 1**
+
 The first part of the lab required us to modify our robot sketch from Lab 8 to include a PID control using the distance measured by our ultrasonic sensor. To do this, we included the PID_V2 library in our code, created the PID instance, and initialized the PID. Then, we ran the PID and wrote the setpoint, measurement, and output values to the serial port. The source code (from Lab 8) before modifications is shown below figures 1 & 2 and the modified code is shown in Test Results. The hardware did not change from Lab 8, but a picture of our robot can be seen in figures 1 and 2.
 
 
@@ -40,6 +41,7 @@ The first part of the lab required us to modify our robot sketch from Lab 8 to i
 ```
 
 **Part 2**
+
 In the second part of the lab, we needed to incorporate the PID controller into the robot movement. The function needed to use the distance to determine movement direction and duration. To do this, we used a map function and created a series of if statements to decide what to send to the circuit. For example, if the ultrasonic sensor measured 50, but our set point was 10, our robot would determine that it needs to move forward until the distance away from the object is 10. Then, we adjusted our system by modifying three constants: Kp, Ki, and Kd. Increasing Kp made the robot respond to errors quicker, but often led to overshooting and instability. Ki worked to eliminate steady-state error, and Kd smoothed out the response by reacting to changes in error. The code we created can be found in test results.
 
 
@@ -51,9 +53,11 @@ In the second part of the lab, we needed to incorporate the PID controller into 
 ## Test Procedures
 
 **Part 1**
+
 To test if the code from part one was working correctly, we ran our code in Arduino IDE while connected to our circuit. Then, we observed the output from the serial monitor to confirm there weren’t any compilation errors and that the measurement, setpoint, and output were displaying. We also confirmed that our distance sensor was operating correctly by measuring the distance it was reporting. ______
 
 **Part 2**
+
 To test our system, we set up our robot at a distance greater than 10 cm away from a wall. Then, we would run our code, which told the robot to move forward until it was within 10 cm from the wall. Then the robot was supposed to move backward. After we ran the code, we would observe the behavior of the robot. While testing in part 2, we ran into an issue with one motor. It would only move backward when an object with 10 cm of the ultrasonic sensor, but it would not move forward under any circumstance. One motor worked properly, and the code to control both motors was practically the same. We knew the problem was in the code and not the motor, because we disconnected our motor and plugged in a known working motor and it experienced the same problem. We had Dr. Jarro help us troubleshoot and he was unable to find the problem.
 
 Aside from that issue, we would iteratively test and tune our system by changing the constants Kp, Ki, and Kd. As previously mentioned, these three constants changed the behavior of the robot in response to errors. Increasing Kp made the robot respond to errors quicker, but caused it to overshoot and become unstable. Ki worked to eliminate steady-state error and Kd smoothed out the response to changes in error. We were happy with our robot when it responded quickly, efficiently, and smoothly with very little mistakes. We wanted it to move forward until it was 10 cm away from the wall and for it to move backward when it got too close.
@@ -61,6 +65,7 @@ Aside from that issue, we would iteratively test and tune our system by changing
 # Test Results
 
 **Part 1**
+
 For Part 1, we modified existing code to implement a PID control using the distance measurement from the ultrasonic sensor. As discussed in test procedures, we observed the output from the serial monitor to make sure all values were displayed correctly with our altered code and we had no compilation errors. Our altered code for this portion of the lab is shown below. 
 
 ```cpp
@@ -300,6 +305,7 @@ void leftMotor(int motorSpeed)                        //function for driving the
 ```
 
 **Part 2**
+
 For Part 2, we implemented the PID controller into the robot movement so that when an object is put in front, the robot will move to maintain the setpoint, or desired distance. Our modified code for this section is shown below. 
 
 ```cpp
@@ -492,6 +498,7 @@ void leftMotor(int motorSpeed)                        //function for driving the
 ```
 
 **Part 3**
+
 For part 3, we were going to modify the PID controller and the orientation of the ultrasonic sensor so our system would follow a wall and maintain the same distance while it moves forward or backward. However, we were unable to complete this portion of the lab due to the lab not having some materials that would be necessary.
 
 # Discussion
