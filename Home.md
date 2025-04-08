@@ -305,6 +305,7 @@ void parseData() {      // split the data into its parts
 
 In the second part of the lab, we needed to incorporate the PID controller into the robot movement. The function needed to use the distance to determine movement direction and duration. To do this, we used a map function and created a series of if statements to decide what to send to the circuit. For example, if the ultrasonic sensor measured 50, but our set point was 10, our robot would determine that it needs to move forward until the distance away from the object is 10. Then, we adjusted our system by modifying three constants: Kp, Ki, and Kd. Increasing Kp made the robot respond to errors quicker, but often led to overshooting and instability. Ki worked to eliminate steady-state error, and Kd smoothed out the response by reacting to changes in error. The code we created can be found in test results.
 
+**Part 3**
 
 ## Test Equipment
 
@@ -315,13 +316,16 @@ In the second part of the lab, we needed to incorporate the PID controller into 
 
 **Part 1**
 
-To test if the code from part one was working correctly, we ran our code in Arduino IDE while connected to our circuit. Then, we observed the output from the serial monitor to confirm there weren’t any compilation errors and that the measurement, setpoint, and output were displaying. We also confirmed that our distance sensor was operating correctly by measuring the distance it was reporting. ______
+To test if the code from part one was working correctly, we ran our code in Arduino IDE while connected to our circuit. Then, we observed the output from the serial monitor to confirm there weren’t any compilation errors and that the measurement, setpoint, and output were displaying. We also confirmed that our distance sensor was operating correctly by measuring the distance it was reporting.
 
 **Part 2**
 
-To test our system, we set up our robot at a distance greater than 10 cm away from a wall. Then, we would run our code, which told the robot to move forward until it was within 10 cm from the wall. Then the robot was supposed to move backward. After we ran the code, we would observe the behavior of the robot. While testing in part 2, we ran into an issue with one motor. It would only move backward when an object with 10 cm of the ultrasonic sensor, but it would not move forward under any circumstance. One motor worked properly, and the code to control both motors was practically the same. We knew the problem was in the code and not the motor, because we disconnected our motor and plugged in a known working motor and it experienced the same problem. We had Dr. Jarro help us troubleshoot and he was unable to find the problem.
+To test our system that now has PID control, we set up our robot at a distance greater than 10 cm away from a wall. Then, we would run our code, which told the robot to move forward until it was within 10 cm from the wall. Then the robot was supposed to move backward. After we ran the code, we would observe the behavior of the robot. While testing in part 2, we ran into an issue with one motor. It would only move backward when an object with 10 cm of the ultrasonic sensor, but it would not move forward under any circumstance. One motor worked properly, and the code to control both motors was practically the same. We knew the problem was in the code and not the motor, because we disconnected our motor and plugged in a known working motor and it experienced the same problem. We had Dr. Jarro help us troubleshoot and he was unable to find the problem.
 
 Aside from that issue, we would iteratively test and tune our system by changing the constants Kp, Ki, and Kd. As previously mentioned, these three constants changed the behavior of the robot in response to errors. Increasing Kp made the robot respond to errors quicker, but caused it to overshoot and become unstable. Ki worked to eliminate steady-state error and Kd smoothed out the response to changes in error. We were happy with our robot when it responded quickly, efficiently, and smoothly with very little mistakes. We wanted it to move forward until it was 10 cm away from the wall and for it to move backward when it got too close.
+
+**Part 3**
+
 
 # Test Results
 
