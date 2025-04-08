@@ -306,6 +306,8 @@ void parseData() {      // split the data into its parts
 In the second part of the lab, we needed to incorporate the PID controller into the robot movement. The function needed to use the distance to determine movement direction and duration. To do this, we used a map function and created a series of if statements to decide what to send to the circuit. For example, if the ultrasonic sensor measured 50, but our set point was 10, our robot would determine that it needs to move forward until the distance away from the object is 10. Then, we adjusted our system by modifying three constants: Kp, Ki, and Kd. Increasing Kp made the robot respond to errors quicker, but often led to overshooting and instability. Ki worked to eliminate steady-state error, and Kd smoothed out the response by reacting to changes in error. The code we created can be found in test results.
 
 **Part 3**
+Our class was unable to do part three of this lab since we did not have the equipment to implement a wall follower. If we had completed this part of the lab, we would have adjusted our PID controller and the orientation of the ultrasonic sensor to maintain a set distance away from a wall. We would have had to change our code so that the wheels could move at different speeds depending on the output from the PID.
+
 
 ## Test Equipment
 
@@ -325,7 +327,7 @@ To test our system that now has PID control, we set up our robot at a distance g
 Aside from that issue, we would iteratively test and tune our system by changing the constants Kp, Ki, and Kd. As previously mentioned, these three constants changed the behavior of the robot in response to errors. Increasing Kp made the robot respond to errors quicker, but caused it to overshoot and become unstable. Ki worked to eliminate steady-state error and Kd smoothed out the response to changes in error. We were happy with our robot when it responded quickly, efficiently, and smoothly with very little mistakes. We wanted it to move forward until it was 10 cm away from the wall and for it to move backward when it got too close.
 
 **Part 3**
-
+We were not able to implement a wall follower since we did not have access to the required equipment. However, if we were to successfully modify our code to include a wall follower, we would have tested it by placing a wall in front of the distance sensor. Then, we would move the wall forward and backward to observe the behavior of the robot. We want it to maintain a constant distance away, so if the robot could not meet that requirement, we would have changed our code in response to its failure.
 
 # Test Results
 
