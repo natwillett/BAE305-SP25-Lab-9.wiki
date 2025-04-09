@@ -5,7 +5,7 @@
 
 # Introduction
 
-The goal of this lab was to implement a control system that maintains the robot a specified distance from an object. Using our circuit and code from lab 8, we modified our code with a potential-integral-derivative (PID) controller so our robot was able to maintain a distance from an object in front of it. Finally, we created a repository in github to store the lab report. This report is stored in this repository as a wiki.
+The goal of this lab was to implement a control system that maintains the robot at a  specified distance from an object. Using our circuit and code from Lab 8, we modified the code with a proportional-integral-derivative (PID) controller so the robot could maintain a consistent distance from an object in front of it. Finally, we created a repository on GitHub to store the lab report, which is saved as a wiki.
 
 # Materials
 From our SparkFun Inventor’s kit:
@@ -19,7 +19,7 @@ From our SparkFun Inventor’s kit:
 
 **Part 1**
 
-The first part of the lab required us to modify our robot sketch from Lab 8 to include a PID control using the distance measured by our ultrasonic sensor. To do this, we included the PID_V2 library in our code, created the PID instance, and initialized the PID. Then, we ran the PID and wrote the setpoint, measurement, and output values to the serial port. The source code (from Lab 8) before modifications is shown below figures 1 & 2 and the modified code is shown in Test Results. The hardware did not change from Lab 8, but a picture of our robot can be seen in figures 1 and 2.
+The first part of the lab required us to modify our robot sketch from Lab 8 to include a PID control using the distance measured by our ultrasonic sensor. To do this, we included the PID_V2 library in our code, created a PID instance, and initialized the PID. Then, we ran the PID and wrote the setpoint, measurement, and output values to the serial port. The source code (from Lab 8) before modifications is shown below figures 1 & 2 and the modified code is shown in Test Results. The hardware did not change from Lab 8, but a picture of our robot can be seen in figures 1 and 2.
 
 
 <p align="center">
@@ -303,7 +303,7 @@ void parseData() {      // split the data into its parts
 
 **Part 2**
 
-In the second part of the lab, we needed to incorporate the PID controller into the robot movement. The function needed to use the distance to determine movement direction and duration. To do this, we used a map function and created a series of if statements to decide what to send to the circuit. For example, if the ultrasonic sensor measured 50, but our set point was 10, our robot would determine that it needs to move forward until the distance away from the object is 10. Then, we adjusted our system by modifying three constants: Kp, Ki, and Kd. Increasing Kp made the robot respond to errors quicker, but often led to overshooting and instability. Ki worked to eliminate steady-state error, and Kd smoothed out the response by reacting to changes in error. The code we created can be found in test results.
+In the second part of the lab, we incorporated the PID controller into the robot movement. The function used the distance to determine movement direction and duration. To do this, we used a map() function and created a series of if statements to command the robot based on the error. For example, if the ultrasonic sensor measured a distance of 50 cm, but our set point was 10 cm, our robot would determine that it needs to move forward until the distance away from the object equals the setpoint. Then, we adjusted our system by modifying three constants: Kp, Ki, and Kd. Increasing Kp made the robot respond to errors quicker, but often led to overshooting and instability. Ki worked to eliminate steady-state error, and Kd smoothed out the response by reacting to changes in error. The code we created can be found in test results.
 
 **Part 3**
 
@@ -323,7 +323,7 @@ To test if the code from part one was working correctly, we ran our code in Ardu
 
 **Part 2**
 
-To test our system that now has PID control, we set up our robot at a distance greater than 10 cm away from a wall. Then, we would run our code, which told the robot to move forward until it was within 10 cm from the wall. Then the robot was supposed to move backward. After we ran the code, we would observe the behavior of the robot. While testing in part 2, we ran into an issue with one motor. It would only move backward when an object with 10 cm of the ultrasonic sensor, but it would not move forward under any circumstance. One motor worked properly, and the code to control both motors was practically the same. We knew the problem was in the code and not the motor, because we disconnected our motor and plugged in a known working motor and it experienced the same problem. We had Dr. Jarro help us troubleshoot and he was unable to find the problem.
+To test the PID-controlled system, we placed the robot more than 10 cm away from a wall. Then, we would run our code, which told the robot to move forward until it was within 10 cm from the wall. Then the robot was supposed to move backward. After we ran the code, we would observe the behavior of the robot. While testing in part 2, we ran into an issue with one motor. It would only move backward when an object with 10 cm of the ultrasonic sensor, but it would not move forward under any circumstance. One motor worked properly, and the code to control both motors was practically the same. We knew the problem was in the code and not the motor, because we disconnected our motor and plugged in a known working motor and it experienced the same problem. We had Dr. Jarro help us troubleshoot and he was unable to find the problem.
 
 Aside from that issue, we would iteratively test and tune our system by changing the constants Kp, Ki, and Kd. As previously mentioned, these three constants changed the behavior of the robot in response to errors. Increasing Kp made the robot respond to errors quicker, but caused it to overshoot and become unstable. Ki worked to eliminate steady-state error and Kd smoothed out the response to changes in error. We were happy with our robot when it responded quickly, efficiently, and smoothly with very little mistakes. We wanted it to move forward until it was 10 cm away from the wall and for it to move backward when it got too close.
 
@@ -790,4 +790,4 @@ From the results of this lab, we learned how each of the PID constants affect th
 
 # Conclusion
 
-We used a PID controller on the robot to move automatically to adjust the distance to the setpoint. The feedback loop adjusted the control output based on the distance error calculated, its integral, and derivative to minimize the difference.This means as the robot measures distance, it calculates the error between the measured distance value and setpoint distance to determine how far to move to minimize this error to zero. We adjusted the constants associated with the PID controller that contributed to stability and precision. 
+We used a PID controller on the robot to move automatically to adjust the distance to the setpoint. The feedback loop adjusted the control output based on the distance error calculated, its integral, and derivative to minimize the difference. This means as the robot measures distance, it calculates the error between the measured distance value and setpoint distance to determine how far to move to minimize this error to zero. We adjusted the constants associated with the PID controller that contributed to stability and precision. 
